@@ -1,0 +1,21 @@
+name: OWASP ZAP Baseline Security Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  zap_scan:
+    runs-on: ubuntu-latest
+    name: ZAP Baseline Scan
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Run OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'https://edusmart.up.railway.app/'
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: 'edusmart-zap-security-report'
